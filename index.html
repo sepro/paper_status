@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuscript Status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            color: #aaaaaa;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer {
+            font-size: 6rem;
+            font-weight: bold;
+            margin-bottom: 3rem;
+        }
+
+        .days-count {
+            font-size: 5rem;
+            font-weight: bold;
+        }
+
+        .days-label {
+            font-size: 1rem;
+            color: #888888;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <p class="question">Is the manuscript accepted?</p>
+    <p class="answer">NO</p>
+
+    <p class="question">Time passed since first submission?</p>
+    <p class="days-count" id="days-counter"></p>
+    <p class="days-label">days</p>
+
+    <script>
+        function calculateDaysSinceSubmission() {
+            const submissionDate = new Date('2023-10-06T00:00:00');
+            const now = new Date();
+            
+            const millisecondsPerDay = 1000 * 60 * 60 * 24;
+            const daysPassed = Math.floor((now - submissionDate) / millisecondsPerDay);
+            
+            return daysPassed;
+        }
+
+        function updateCounter() {
+            const daysElement = document.getElementById('days-counter');
+            daysElement.textContent = calculateDaysSinceSubmission();
+        }
+
+        // Initial update
+        updateCounter();
+
+        // Update once per hour to catch day changes without excessive polling
+        setInterval(updateCounter, 1000 * 60 * 60);
+    </script>
+</body>
+</html>
